@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Keep only chosen top-level Dropbox folders on this computer (Linux).
+# Everything else stays in Dropbox online and is removed from this disk.
+#   dropbox-keep              show what would be removed from this computer
+#   dropbox-keep --apply      do it, once Dropbox says "Up to date"
+#   dropbox-keep --first-sync do it during the first download on a new computer
+#
+# List the folders to keep in ~/.config/dropbox-keep, one per line.
+# To bring one back: add it there, then: dropbox-cli exclude remove ~/Dropbox/<name>
+# Loose files at the top level of Dropbox always sync. Dropbox can't exclude files.
+set -euo pipefail
+
+box=${DROPBOX_DIR:-$HOME/Dropbox}
+list=${XDG_CONFIG_HOME:-$HOME/.config}/dropbox-keep
+mode=${1:-}
+
+case $mode in ''|--apply|--first-sync) ;; *) sed -n '2,12p' "$0"; exit 2 ;; esac
+[[ -d $box ]] || { echo "dropbox-keep: $box not found" >&2; exit 1; }
+[[ -f $list ]] || { echo "dropbox-keep: create $list first (it can be empty)" >&2; exit 1; }
+
+drop=()
+while IFS= read -r -d '' dir; do
+  name=${dir##*/}
+  [[ $name == .dropbox.cache ]] && continue
+  grep -qxF -- "$name" "$list" || drop+=("$dir")
+done < <(find "$box" -mindepth 1 -maxdepth 1 -type d -print0)
+
+if (( ${#drop[@]} == 0 )); then
+  echo "Nothing to remove."
+  exit 0
+fi
+printf '%s\n' "${drop[@]}"
+if [[ -z $mode ]]; then
+  echo "Dry run. Use --apply to stop syncing these here."
+  exit 0
+fi
+# A local change that hasn't uploaded yet could be lost.
+if [[ $mode == --apply && $(dropbox-cli status) != "Up to date" ]]; then
+  echo "dropbox-keep: Dropbox is still syncing, try again later" >&2
+  exit 1
+fi
+dropbox-cli exclude add "${drop[@]}"

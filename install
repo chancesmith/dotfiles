@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Link the packages this computer uses into $HOME with GNU Stow.
+#   ./install          link them
+#   ./install -n       show what would change
+#   ./install --apps   Omarchy only: install the apps in apps/omarchy and apps/<hostname>
+set -euo pipefail
+cd "$(dirname "$0")"
+
+os=$(uname -s)
+host=$(uname -n)
+host=${host%%.*}
+
+if [[ ${1:-} == --apps ]]; then
+  command -v omarchy >/dev/null || { echo "install: --apps needs Omarchy" >&2; exit 1; }
+  lists=(apps/omarchy)
+  [[ -f apps/$host ]] && lists+=("apps/$host")
+  # Package names only, one per line.
+  # shellcheck disable=SC2046
+  exec omarchy pkg add $(cat "${lists[@]}")
+fi
+
+opts=(-v)
+[[ ${1:-} == -n ]] && opts+=(-n)
+command -v stow >/dev/null || { echo "install: stow not found" >&2; exit 1; }
+
+# .viminfo is Vim's own history. It is tracked by accident, so don't link it.
+stow "${opts[@]}" --ignore='\.viminfo' -t "$HOME" git vim
+
+if [[ $os == Darwin ]]; then
+  stow "${opts[@]}" -t "$HOME" act aerospace hammerspoon zsh
+else
+  # Other programs write to these folders too, so link files, not folders.
+  stow "${opts[@]}" --no-folding -t "$HOME" dropbox
+  if command -v omarchy >/dev/null; then
+    stow "${opts[@]}" --no-folding -t "$HOME" omarchy
+  fi
+fi
+
+[[ -n $(cd / && git config user.email) ]] ||
+  echo "install: no git email. Run: git config --file ~/.gitconfig.local user.email <email>" >&2

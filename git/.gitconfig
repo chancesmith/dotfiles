@@ -1,7 +1,11 @@
 [user]
 	name = Chance Smith
-	email = chance.smith@lifeway.com
+	# The email is per machine, in ~/.gitconfig.local. Without one, refuse to commit.
+	useConfigOnly = true
 [alias]
 	lg = log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
 [core]
-	excludesfile = /Users/chance.smith/.gitignore_global
+	excludesfile = ~/.gitignore_global
+# Per-machine settings, such as the email. Not in git. Keep this last so it wins.
+[include]
+	path = ~/.gitconfig.local

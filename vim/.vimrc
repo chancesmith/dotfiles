@@ -1,6 +1,6 @@
 " An vimrc file.
 "
-" Maintainer:	Chance Smith <chance@sodiumhalogen.com>
+" Maintainer:	Chance Smith
 " Last change: 4/12/2023	
 "
 
