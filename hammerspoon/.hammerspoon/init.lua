@@ -47,22 +47,22 @@ end)
 
 local mehQuickLinks = {
   { key = "g", url = "https://github.com/notifications" },
-  { key = "v", url = "https://vault.prod.lifeway.com/ui/vault/secrets/kv/show/digital-exp-dce/test-accounts/int/lifeway-one" },
   { key = "w", url = "https://outlook.office365.com/calendar/view/workweek" }, -- calendar (moved off meh+c)
   { key = "m", url = "https://mail.google.com/mail/u/0/" },
-  { key = "j", url = "https://lifeway.atlassian.net/jira/software/c/projects/DCD/boards/489" }, -- Jira Board
-  { key = "t", url = "https://lifeway.atlassian.net/jira/software/c/projects/DCD/boards/489/timeline"}, -- Jira Timeline
-  { key = "s", url = "https://lifeway-christian-resources.sentry.io/issues/?environment=production&project=4503902988730368&statsPeriod=14d" }, -- Sentry
   { key = "p", url = "https://www.perplexity.ai/" },
   { key = "k", url = "https://grok.com/" },
   { key = "l", url = "https://claude.ai/" },
   { key = "u", url = "https://www.loom.com/settings/users"},
-  { key = "c", url = "https://lifeway.atlassian.net/wiki/spaces/DCE/folder/5294882841?atlOrigin=eyJpIjoiZDEwOTQxMzQxYmRjNDU3Njk0YmU0Njk1M2Q3N2JhOTYiLCJwIjoiYyJ9"}, -- SDM Folder in confluence
-  { key = "o", url = "https://lifewaychristianresources-my.sharepoint.com/my?csf=1&web=1&e=4L4iF4&id=%2Fpersonal%2Fchance%5Fsmith%5Flifeway%5Fcom%2FDocuments%2FSDM&FolderCTID=0x0120001CC2D9AE130C0C468A19E85185A451BB"}, -- SDM Folder in OneDrive
-  { key = "e", url = "https://lifewaychristianresources-my.sharepoint.com/:x:/r/personal/chance_smith_lifeway_com/_layouts/15/Doc.aspx?sourcedoc=%7B7723327B-4E1F-4860-9ECB-A2E8A566656F%7D&file=Chance%20Smith%20employees.xlsx&action=default&mobileredirect=true"}, -- Employees sheet
   { key = "f", url = "https://andy23512.com/alnitak/layout-viewer" }, -- CharaChorder layout viewer (find keys)
   { key = "r", url = "https://charachorder.io/config/layout/" } -- CharaChorder config (change layout)
 }
+
+-- Work links live in private_links.lua, which is not in git. It is optional.
+if hs.fs.attributes(hs.configdir .. "/private_links.lua") then
+  for _, link in ipairs(require("private_links")) do
+    table.insert(mehQuickLinks, link)
+  end
+end
 
 for _, link in ipairs(mehQuickLinks) do
   hs.hotkey.bind(meh, link.key, function ()

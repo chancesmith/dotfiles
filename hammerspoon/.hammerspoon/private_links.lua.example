@@ -1,0 +1,4 @@
+-- Copy to private_links.lua. Each entry becomes a meh (ctrl+alt+shift) shortcut.
+return {
+  { key = "j", url = "https://example.com" },
+}
