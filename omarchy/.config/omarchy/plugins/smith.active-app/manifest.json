@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "smith.active-app",
+  "name": "Active app",
+  "version": "1.0.0",
+  "author": "Omarchy",
+  "description": "Name of the focused application",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "widget/ActiveApp.qml"
+  },
+  "barWidget": {
+    "displayName": "Active app",
+    "description": "Name of the focused application",
+    "category": "Compositor",
+    "allowMultiple": false,
+    "defaultSection": "left"
+  },
+  "omarchy": {
+    "clonedFrom": "omarchy.active-window"
+  }
+}
