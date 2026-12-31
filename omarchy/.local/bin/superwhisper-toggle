@@ -1,0 +1,30 @@
+#!/bin/bash
+# Turn Superwhisper's speech models on or off, and show the result in a toast.
+# Off frees their GPU memory, and dictation won't start until they are back on.
+
+exec 9>"${XDG_RUNTIME_DIR:-/tmp}/superwhisper-toggle.lock"
+flock -n 9 || exit 0
+
+sw="$HOME/.local/bin/superwhisper"
+toast() { omarchy-notification-send --transient -t 2500 -g "$1" "$2" "${3-}" 9>&-; }
+field() { "$sw" status 2>/dev/null | jq -r "$1"; }
+
+case $(field .models_enabled) in
+true)
+  if "$sw" models unload >/dev/null 2>&1 && [[ $(field .models_enabled) == false ]]; then
+    toast 󰍭 "Superwhisper off" "GPU memory freed"
+  else
+    toast 󰍭 "Superwhisper could not turn off"
+  fi
+  ;;
+false)
+  if "$sw" models load >/dev/null 2>&1; then
+    for _ in {1..75}; do
+      [[ $(field .ready) == true ]] && { toast 󰍬 "Superwhisper on" "Ready to dictate"; exit 0; }
+      sleep 0.2
+    done
+  fi
+  toast 󰍭 "Superwhisper could not turn on"
+  ;;
+*) toast 󰍭 "Superwhisper is not responding" ;;
+esac
