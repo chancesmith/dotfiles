@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "smith.sp500",
+  "name": "S&P 500 Trend",
+  "version": "1.1.0",
+  "author": "smith",
+  "description": "S&P 500 change over the last 30 days and the last 12 months",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "view/Ticker.qml" },
+  "barWidget": {
+    "displayName": "S&P 500 Trend",
+    "description": "S&P 500 change over the last 30 days and the last 12 months",
+    "category": "Info",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

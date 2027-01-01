@@ -1,0 +1,19 @@
+{
+  "label": "S&P %1",
+  "label.vertical": "S&P\n%1",
+  "title": "S&P 500",
+  "month": "30 days",
+  "year": "12 months",
+  "ahead": "Ahead of the average pace (%1 per 30 days)",
+  "behind": "Behind the average pace (%1 per 30 days)",
+  "asOf": "%1 close",
+  "list": "Account %1",
+  "month.short": "30d",
+  "year.short": "12m",
+  "fundsNote": "Accounts include dividends, %1 close",
+  "loading": "Loading closes",
+  "failed": "Couldn't load closes",
+  "next": "Next refresh %1",
+  "refreshing": "Refreshing",
+  "manual": "Automatic refresh is off"
+}
